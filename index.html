@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Language" content="vi">
+<title>Mô phỏng dịch tễ — Trực quan hóa tương tác</title>
+<link rel="stylesheet" href="core/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Mở danh sách khái niệm">☰</button>
+    <div class="brand">
+      <span class="brand-mark">Mô phỏng dịch tễ</span>
+      <span class="brand-tag">Trực quan hóa tương tác cho sinh viên Y khoa &amp; Y tế công cộng</span>
+    </div>
+  </header>
+
+  <div class="body-layout">
+    <div class="backdrop" id="backdrop"></div>
+    <aside class="sidebar" id="sidebar"><!-- dựng bởi core/shell.js: buildSidebar() --></aside>
+    <main class="content">
+      <div id="validationBanner"></div>
+      <div id="contentHeader"></div>
+      <div id="moduleIntro"></div>
+      <div id="moduleRoot"></div>
+    </main>
+  </div>
+
+  <footer class="footnote">
+    <span class="credit"><strong>Trương Hoàng Việt</strong> · Trường Đại học Khoa học Sức khoẻ – ĐHQG TP.HCM</span>
+    <span class="sep-dot">·</span>
+    <span>Các mô phỏng minh họa khái niệm, không dùng cho chẩn đoán lâm sàng thực tế.</span>
+  </footer>
+</div>
+
+<!--
+  CÁCH NẠP MODULE (đã tự động hoá):
+  - core/shell.js nạp trước (định nghĩa engine + EPI_MODULES rỗng + loader).
+  - manifest.js liệt kê danh sách id module cần nạp.
+  - loadModulesThenInit() tự tạo thẻ script cho từng file modules/[id].js theo
+    manifest, rồi gọi init() sau khi tất cả đã tải xong.
+
+  THÊM MODULE MỚI: KHÔNG cần sửa file này. Chỉ cần (1) tạo file modules/[id].js
+  và (2) thêm '[id]' vào manifest.js. Xem HUONG-DAN-AI.md / module-template.js.
+-->
+<script src="core/shell.js"></script>
+<script src="manifest.js"></script>
+<script>loadModulesThenInit();</script>
+</body>
+</html>
